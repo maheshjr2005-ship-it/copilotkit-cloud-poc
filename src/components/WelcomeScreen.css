@@ -1,0 +1,439 @@
+/* =========================================
+   Welcome Dashboard
+========================================= */
+
+.luvelo-widget .lv-welcome-dashboard {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+}
+
+
+/* =========================================
+   Welcome Introduction
+========================================= */
+
+.luvelo-widget .lv-welcome-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    padding: 16px 12px 18px;
+
+    text-align: center;
+}
+
+
+.luvelo-widget .lv-welcome-intro h2 {
+    margin: 8px 0 5px;
+
+    color: #d24d57;
+
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+
+.luvelo-widget .lv-welcome-intro p {
+    margin: 0;
+
+    color: #606570;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   Luvelo Welcome Orb
+========================================= */
+
+.luvelo-widget .lv-welcome-orb {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 76px;
+    height: 76px;
+
+    margin-bottom: 3px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(210, 77, 87, 0.22) 0%,
+        rgba(210, 77, 87, 0.08) 55%,
+        rgba(210, 77, 87, 0) 75%
+    );
+}
+
+
+.luvelo-widget .lv-welcome-orb-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 49px;
+    height: 49px;
+
+    border: 1px solid #f0d2d5;
+    border-radius: 50%;
+
+    background: #fff3f4;
+    color: #d24d57;
+
+    box-shadow: 0 3px 15px rgba(210, 77, 87, 0.1);
+}
+
+
+.luvelo-widget .lv-welcome-orb-icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+
+/* =========================================
+   Activities Container
+========================================= */
+
+.luvelo-widget .lv-welcome-activities {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+    gap: 17px;
+    padding: 0 14px 12px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: #dddddd transparent;
+}
+
+
+/* =========================================
+   Activity Sections
+========================================= */
+
+.luvelo-widget .lv-welcome-section {
+    display: flex;
+    flex-direction: column;
+
+    flex-shrink: 0;
+
+    gap: 9px;
+}
+
+
+.luvelo-widget .lv-welcome-section-title {
+    padding-left: 2px;
+
+    color: #858994;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+}
+
+
+/* =========================================
+   Activity Grid
+========================================= */
+
+.luvelo-widget .lv-welcome-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 9px;
+}
+
+
+/* =========================================
+   Activity Cards
+========================================= */
+
+.luvelo-widget .lv-welcome-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 106px;
+
+    gap: 8px;
+    padding: 12px;
+
+    border: 1px solid #e6e6ea;
+    border-radius: 12px;
+
+    background: #fcfcfd;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        background 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+
+.luvelo-widget .lv-welcome-card:hover {
+    background: #fff7f8;
+
+    border-color: #e7b5bb;
+
+    box-shadow: 0 3px 10px rgba(210, 77, 87, 0.08);
+
+    transform: translateY(-1px);
+}
+
+
+.luvelo-widget .lv-welcome-card:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   Activity Card Icon
+========================================= */
+
+.luvelo-widget .lv-welcome-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    flex-shrink: 0;
+
+    border-radius: 8px;
+
+    background: #faedef;
+    color: #d24d57;
+}
+
+
+/* =========================================
+   Activity Card Content
+========================================= */
+
+.luvelo-widget .lv-welcome-card-content {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 4px;
+}
+
+
+.luvelo-widget .lv-welcome-card-title {
+    color: #303749;
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+
+.luvelo-widget .lv-welcome-card-description {
+    color: #777c86;
+
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   Document Analysis Card
+========================================= */
+
+.luvelo-widget .lv-welcome-document {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+
+    gap: 11px;
+    padding: 12px;
+
+    border: 1px solid #e6e6ea;
+    border-radius: 12px;
+
+    background: #fcfcfd;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        background 0.18s ease,
+        border-color 0.18s ease;
+}
+
+
+.luvelo-widget .lv-welcome-document:hover {
+    background: #fff7f8;
+    border-color: #e7b5bb;
+}
+
+
+.luvelo-widget .lv-welcome-document
+.lv-welcome-card-content {
+    flex: 1;
+}
+
+
+.luvelo-widget .lv-welcome-chevron {
+    flex-shrink: 0;
+
+    color: #a0a4ac;
+}
+
+
+/* =========================================
+   Disabled Activities
+========================================= */
+
+.luvelo-widget .lv-welcome-card:disabled,
+.luvelo-widget .lv-welcome-document:disabled {
+    opacity: 0.55;
+
+    cursor: not-allowed;
+
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* =========================================
+   Keyboard Accessibility
+========================================= */
+
+.luvelo-widget .lv-welcome-card:focus-visible,
+.luvelo-widget .lv-welcome-document:focus-visible {
+    outline: 2px solid #d24d57;
+    outline-offset: 2px;
+}
+
+
+/* =========================================
+   Welcome Bottom Section
+========================================= */
+
+.luvelo-widget .lv-welcome-bottom {
+    flex-shrink: 0;
+
+    width: 100%;
+
+    padding: 0 12px 10px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+}
+
+
+/* =========================================
+   Divider
+========================================= */
+
+.luvelo-widget .lv-welcome-divider {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 8px 4px 12px;
+}
+
+
+.luvelo-widget .lv-welcome-divider span {
+    flex: 1;
+
+    height: 1px;
+
+    background: #e5e5e8;
+}
+
+
+.luvelo-widget .lv-welcome-divider small {
+    color: #92959e;
+
+    font-size: 11px;
+}
+
+
+/* =========================================
+   Compact Panel Support
+========================================= */
+
+@media (max-height: 750px) {
+
+    .luvelo-widget .lv-welcome-intro {
+        padding-top: 9px;
+        padding-bottom: 12px;
+    }
+
+    .luvelo-widget .lv-welcome-orb {
+        width: 62px;
+        height: 62px;
+    }
+
+    .luvelo-widget .lv-welcome-card {
+        min-height: 96px;
+        padding: 10px;
+    }
+
+    .luvelo-widget .lv-welcome-activities {
+        gap: 12px;
+    }
+
+}
+
+
+/* =========================================
+   Reduced Motion Support
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .luvelo-widget .lv-welcome-card,
+    .luvelo-widget .lv-welcome-document {
+        transition: none;
+        transform: none;
+    }
+
+}

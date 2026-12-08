@@ -1,0 +1,86 @@
+/* Luvelo AI — Medical Question Results */
+.luvelo-widget .luvelo-medical-result {
+    width: 100%; min-width: 0; max-width: 100%;
+    display: flex; flex-direction: column; gap: 14px;
+    margin: 8px 0 18px; padding: 0;
+    color: #141b32; font-family: inherit;
+    box-sizing: border-box; overflow-wrap: anywhere;
+}
+.luvelo-widget .luvelo-medical-card {
+    width: 100%; min-width: 0; max-width: 100%; padding: 16px;
+    background: #fff; border: 1px solid #dfe4ec; border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(20,30,55,.035);
+    box-sizing: border-box; overflow-wrap: anywhere;
+}
+.luvelo-widget .luvelo-chat-body .luvelo-medical-title {
+    margin: 0 0 13px !important; padding: 0 !important;
+    color: #11182f !important; font-size: 18px !important;
+    font-weight: 800 !important; line-height: 1.35 !important;
+    letter-spacing: -.35px; overflow-wrap: anywhere;
+}
+.luvelo-widget .luvelo-medical-disclaimer {
+    display: block; width: 100%; min-width: 0;
+    margin: 0 0 16px; padding: 13px 14px;
+    background: #fff4d9; border: 0; border-radius: 12px;
+    color: #68430d; box-sizing: border-box;
+}
+.luvelo-widget .luvelo-medical-disclaimer-title {
+    margin: 0 0 4px; color: #654009;
+    font-size: 13px; line-height: 1.4; font-weight: 800;
+}
+.luvelo-widget .luvelo-chat-body .luvelo-medical-disclaimer p {
+    margin: 0 !important; color: #654009 !important;
+    font-size: 12px !important; line-height: 1.6 !important; font-weight: 400;
+}
+.luvelo-widget .luvelo-medical-sections {
+    width: 100%; min-width: 0; display: flex; flex-direction: column;
+    gap: 13px; margin: 0; padding: 0; box-sizing: border-box;
+}
+.luvelo-widget .luvelo-medical-body, .luvelo-widget .luvelo-medical-caution {
+    width: 100%; min-width: 0; margin: 0; padding: 0;
+    color: #172039; font-size: 12px; line-height: 1.65;
+    box-sizing: border-box; overflow-wrap: anywhere;
+}
+.luvelo-widget .luvelo-medical-caution {
+    margin: 2px 0 0; padding: 13px 14px;
+    background: #edf2ff; border: 0; border-radius: 12px;
+    color: #233252; line-height: 1.6;
+}
+.luvelo-widget .luvelo-chat-body .luvelo-medical-sections p {
+    margin: 0 0 10px !important; color: inherit !important;
+    font-size: 12px !important; line-height: 1.65 !important; font-weight: 400;
+}
+.luvelo-widget .luvelo-chat-body .luvelo-medical-sections p:last-child { margin-bottom: 0 !important; }
+.luvelo-widget .luvelo-chat-body .luvelo-medical-sections :is(h1,h2,h3,h4,h5,h6) {
+    margin: 12px 0 8px !important; padding: 0 !important;
+    color: #151d35 !important; font-weight: 750 !important; line-height: 1.4 !important;
+}
+.luvelo-widget .luvelo-chat-body .luvelo-medical-sections h1 { font-size: 16px !important; }
+.luvelo-widget .luvelo-chat-body .luvelo-medical-sections h2 { font-size: 14px !important; }
+.luvelo-widget .luvelo-chat-body .luvelo-medical-sections :is(h3,h4,h5,h6) { font-size: 12px !important; }
+.luvelo-widget .luvelo-chat-body .luvelo-medical-sections :is(strong,b) { color: inherit !important; font-weight: 800 !important; }
+.luvelo-widget .luvelo-medical-sections em { font-style: italic; }
+.luvelo-widget .luvelo-chat-body .luvelo-medical-sections :is(ul,ol) {
+    margin: 9px 0 12px !important; padding-left: 21px !important;
+    font-size: 12px !important; line-height: 1.6 !important; list-style-position: outside;
+}
+.luvelo-widget .luvelo-medical-sections ul { list-style-type: disc !important; }
+.luvelo-widget .luvelo-medical-sections ol { list-style-type: decimal !important; }
+.luvelo-widget .luvelo-chat-body .luvelo-medical-sections li {
+    margin: 0 0 9px !important; padding-left: 2px; color: inherit !important;
+    font-size: 12px !important; line-height: 1.6 !important;
+}
+.luvelo-widget .luvelo-chat-body .luvelo-medical-sections li:last-child { margin-bottom: 0 !important; }
+.luvelo-widget .luvelo-chat-body .luvelo-medical-sections li p { margin: 0 0 5px !important; }
+.luvelo-widget .luvelo-medical-sections li::marker { color: #758098; }
+.luvelo-widget .luvelo-medical-sections a { color: #c81935 !important; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.luvelo-widget .luvelo-medical-sections hr { margin: 14px 0; border: 0; border-top: 1px solid #e5e8ef; }
+.luvelo-widget .luvelo-medical-result pre, .luvelo-widget .luvelo-medical-result table { max-width: 100%; overflow-x: auto; }
+.luvelo-widget .luvelo-medical-result img { max-width: 100%; height: auto; }
+@media (max-width: 480px) {
+    .luvelo-widget .luvelo-medical-result { gap: 12px; margin: 8px 0 14px; }
+    .luvelo-widget .luvelo-medical-card { padding: 13px; border-radius: 14px; }
+    .luvelo-widget .luvelo-chat-body .luvelo-medical-title { font-size: 16px !important; margin-bottom: 11px !important; }
+    .luvelo-widget .luvelo-medical-disclaimer { padding: 11px 12px; margin-bottom: 13px; }
+    .luvelo-widget .luvelo-medical-caution { padding: 11px 12px; }
+}

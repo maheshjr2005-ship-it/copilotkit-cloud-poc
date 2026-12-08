@@ -1,0 +1,32 @@
+.luvelo-widget .luvelo-attachment-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px;
+    margin: 0 0 10px;
+    font-size: 12px;
+    line-height: 18px;
+    color: #555555;
+    box-sizing: border-box;
+}
+
+.luvelo-widget .luvelo-attachment-progress-dot {
+    display: block;
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    border-radius: 50%;
+    background: #404040;
+    animation: luvelo-attachment-pulse 1s ease-in-out infinite;
+}
+
+@keyframes luvelo-attachment-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .luvelo-widget .luvelo-attachment-progress-dot {
+        animation: none;
+    }
+}

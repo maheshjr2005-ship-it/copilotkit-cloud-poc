@@ -1,0 +1,116 @@
+/* =========================================
+   Chat Header Layout
+========================================= */
+
+.luvelo-widget .luvelo-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    box-sizing: border-box;
+}
+
+.luvelo-widget .luvelo-header .luvelo-avatar,
+.luvelo-widget .luvelo-header .luvelo-collapse {
+    flex: 0 0 auto;
+}
+
+.luvelo-widget .luvelo-header .luvelo-brand {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.luvelo-widget .luvelo-header .luvelo-title,
+.luvelo-widget .luvelo-header .luvelo-subtitle {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* =========================================
+   Patient Profile Button
+========================================= */
+
+.luvelo-widget .luvelo-header button.lv-patient-header-profile {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 0 1 155px;
+    gap: 7px;
+
+    width: auto;
+    min-width: 0;
+    max-width: 46%;
+    height: auto;
+    min-height: 36px;
+
+    margin: 0;
+    padding: 6px 8px;
+
+    border: 0;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    text-align: left;
+    cursor: pointer;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.luvelo-widget .luvelo-header button.lv-patient-header-profile > svg {
+    display: block;
+    flex: 0 0 21px;
+    width: 21px;
+    height: 21px;
+}
+
+.luvelo-widget .luvelo-header button.lv-patient-header-profile:hover,
+.luvelo-widget .luvelo-header button.lv-patient-header-profile[aria-expanded="true"] {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.luvelo-widget .luvelo-header button.lv-patient-header-profile:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* =========================================
+   Patient Name and Health ID
+========================================= */
+
+.luvelo-widget .luvelo-header .lv-patient-header-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 3px;
+    overflow: hidden;
+}
+
+.luvelo-widget .luvelo-header .lv-patient-header-name,
+.luvelo-widget .luvelo-header .lv-patient-header-id {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.25;
+    color: #ffffff;
+    text-align: left;
+}
+
+.luvelo-widget .luvelo-header .lv-patient-header-name {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.luvelo-widget .luvelo-header .lv-patient-header-id {
+    font-size: 10px;
+    font-weight: 400;
+    opacity: 0.9;
+}

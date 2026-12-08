@@ -1,0 +1,707 @@
+/* ==========================================
+   LUVELO AI - DIAGNOSIS RESULTS
+   COMPACT RESPONSIVE CHAT UI
+   ========================================== */
+.luvelo-diagnosis-ui {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 6px 2px 12px;
+    color: #21182f;
+    font-family: Inter, Arial, sans-serif;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.luvelo-diagnosis-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.luvelo-diagnosis-icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #fbecee;
+    color: #d12436;
+    font-size: 23px;
+}
+
+.luvelo-diagnosis-heading>div:last-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.luvelo-diagnosis-heading h3 {
+    margin: 0 0 4px !important;
+    padding: 0;
+    font-size: 15px !important;
+    line-height: 1.3;
+    font-weight: 750;
+    color: #18121e;
+}
+
+.luvelo-diagnosis-heading p {
+    margin: 0 !important;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #625a70;
+}
+
+.luvelo-diagnosis-intro {
+    margin: 0 0 14px !important;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #50576b;
+}
+
+.luvelo-diagnosis-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+}
+
+.luvelo-diagnosis-card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 12px;
+    border: 1px solid #dfe1e9;
+    border-radius: 12px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.luvelo-diagnosis-card.is-primary {
+    border: 1.5px solid #ef2639;
+}
+
+.luvelo-diagnosis-card-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    min-width: 0;
+}
+
+.luvelo-diagnosis-number {
+    width: 31px;
+    height: 31px;
+    flex: 0 0 31px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #cc0012;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 15px;
+    line-height: 1;
+    font-weight: 750;
+}
+
+.luvelo-diagnosis-card-title strong {
+    flex: 1;
+    min-width: 0;
+    padding-top: 5px;
+    color: #18121e;
+    font-size: 13px !important;
+    line-height: 1.4;
+    font-weight: 750;
+}
+
+.luvelo-diagnosis-description {
+    margin: 0 0 12px;
+    color: #485166;
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+.luvelo-diagnosis-description p {
+    margin: 0 0 6px !important;
+    padding: 0 !important;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.luvelo-diagnosis-description p:last-child {
+    margin-bottom: 0 !important;
+}
+
+.luvelo-finding-box {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 10px;
+    margin: 8px 0 0 !important;
+    border-radius: 10px;
+    font-size: 11px;
+    line-height: 1.55;
+    overflow: hidden;
+}
+
+.luvelo-diagnosis-matching {
+    background: #eef9f0;
+    color: #155c2e;
+}
+
+.luvelo-diagnosis-nonmatching {
+    background: #fff0f2;
+    color: #982a38;
+}
+
+.luvelo-diagnosis-neutral {
+    background: #f5f5f8;
+    color: #455064;
+}
+
+.luvelo-finding-icon {
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.luvelo-diagnosis-matching .luvelo-finding-icon {
+    background: #d2efd8;
+    color: #087d30;
+}
+
+.luvelo-diagnosis-nonmatching .luvelo-finding-icon {
+    background: #ffdade;
+    color: #d31c31;
+}
+
+.luvelo-finding-body {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.luvelo-finding-label {
+    display: block;
+    margin: 1px 0 5px !important;
+    padding: 0;
+    font-size: 11px !important;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.luvelo-finding-text {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 11px;
+    line-height: 1.55;
+    color: inherit;
+}
+
+.luvelo-finding-items {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.luvelo-finding-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.luvelo-finding-item>span:last-child {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.luvelo-item-dot {
+    width: 5px;
+    height: 5px;
+    flex: 0 0 5px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: .5;
+}
+
+.luvelo-diagnosis-conclusion {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 14px;
+    padding: 11px 12px;
+    background: #faf7f8;
+    border: 1px solid #f0e1e5;
+    border-radius: 10px;
+    color: #505267;
+    font-size: 11px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.luvelo-diagnosis-actions {
+    display: grid;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+    margin-top: 18px;
+}
+
+.luvelo-diagnosis-actions button {
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 5px;
+    box-sizing: border-box;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 10px !important;
+    font-weight: 750;
+    line-height: 1.4;
+    text-align: center;
+    white-space: normal;
+}
+
+.luvelo-diagnosis-actions button:first-child {
+    background: #fff;
+    color: #d42435;
+    border: 1px solid #d42435;
+}
+
+.luvelo-diagnosis-actions button:last-child {
+    background: #d42435;
+    color: #fff;
+    border: 1px solid #d42435;
+}
+
+.luvelo-diagnosis-actions button:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+.luvelo-diagnosis-disclaimer {
+    margin: 12px 0 0 !important;
+    padding: 0 3px;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.5;
+    color: #8c8495;
+}
+
+.luvelo-diagnosis-fallback {
+    margin: 0 !important;
+    white-space: pre-wrap;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+@media(max-width:400px) {
+    .luvelo-diagnosis-card {
+        padding: 10px;
+    }
+    .luvelo-diagnosis-heading {
+        gap: 8px;
+    }
+    .luvelo-diagnosis-card-title {
+        gap: 8px;
+    }
+    .luvelo-diagnosis-card-title strong {
+        font-size: 12px !important;
+    }
+    .luvelo-finding-box {
+        gap: 8px;
+        padding: 9px;
+    }
+    .luvelo-diagnosis-actions button {
+        font-size: 9px !important;
+    }
+}
+
+.luvelo-diagnosis-card,.luvelo-diagnosis-card.is-primary {
+    border: 1px solid #dfe1e9 !important;
+    transition: border-color .2s ease;
+}
+
+.luvelo-diagnosis-card:hover,.luvelo-diagnosis-card.is-primary:hover {
+    border-color: #ef2639 !important;
+}
+
+.luvelo-widget .luvelo-diagnosis-actions button:not(:disabled) {
+    cursor: pointer !important;
+}
+
+.luvelo-widget .luvelo-diagnosis-actions button:disabled {
+    cursor: not-allowed !important;
+}
+
+/* ==========================================
+   EXPLORE THIS HYPOTHESIS — INLINE
+   Applies to Diagnosis and Attachment cards.
+   ========================================== */
+.luvelo-hypothesis-explore-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    margin-top: 12px;
+    padding-top: 9px;
+    border-top: none;
+}
+
+.luvelo-widget .luvelo-hypothesis-explore {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: #d24d57;
+    font-family: inherit;
+    font-size: 11px !important;
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: right;
+    cursor: pointer !important;
+    padding: 6px 0;
+    transition: color .2s ease;
+}
+
+.luvelo-widget .luvelo-hypothesis-explore:hover {
+    color: #a62334;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.luvelo-widget .luvelo-hypothesis-explore:focus-visible,.luvelo-widget .luvelo-hypothesis-option:focus-visible {
+    outline: 2px solid #d24d57;
+    outline-offset: 2px;
+}
+
+.luvelo-hypothesis-expand[hidden] {
+    display: none !important;
+}
+
+.luvelo-hypothesis-expand.is-open {
+    animation: luvelo-hypothesis-enter .22s ease-out both;
+    transform-origin: top;
+}
+
+@keyframes luvelo-hypothesis-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.luvelo-hypothesis-button-grid {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.luvelo-widget .luvelo-hypothesis-option {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    font-family: inherit;
+    color: #293044;
+    font-weight: 600;
+    font-size: 11px !important;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    transition: background-color .18s ease,border-color .18s ease,box-shadow .18s ease;
+    cursor: pointer !important;
+}
+
+.luvelo-widget .luvelo-hypothesis-option:hover:not(:disabled) {
+    background: #fff7f8 !important;
+    border-color: #d24d57 !important;
+    box-shadow: 0 2px 8px rgba(210,77,87,.09);
+}
+
+.luvelo-widget .luvelo-hypothesis-option.is-selected {
+    border-color: #d24d57 !important;
+    background: #fff1f2 !important;
+    color: #a52b3b;
+}
+
+.luvelo-widget .luvelo-hypothesis-option:disabled {
+    opacity: .72;
+    cursor: wait !important;
+}
+
+.luvelo-hypothesis-response-container {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    animation: luvelo-hypothesis-enter .22s ease-out both;
+    box-shadow: 0 2px 10px rgba(20,24,40,.035);
+}
+
+.luvelo-hypothesis-response-heading {
+    font-size: 12px !important;
+    line-height: 1.5;
+    color: #251c32;
+    border-bottom: none;
+    padding-bottom: 9px;
+}
+
+.luvelo-hypothesis-loading {
+    min-height: 42px;
+    font-size: 11px;
+    color: #6e5661;
+}
+
+.luvelo-hypothesis-spinner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    line-height: 1;
+    color: #d24d57;
+    animation: luvelo-hypothesis-spin .8s linear infinite;
+}
+
+@keyframes luvelo-hypothesis-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.luvelo-hypothesis-error {
+    font-size: 11px !important;
+    line-height: 1.55;
+    margin: 0 !important;
+}
+
+.luvelo-hypothesis-result-body {
+    font-size: 11px;
+    line-height: 1.65;
+    color: #394155;
+    overflow-wrap: anywhere;
+}
+
+.luvelo-hypothesis-result-body p {
+    font-size: inherit;
+    line-height: inherit;
+    margin: 0 0 8px !important;
+}
+
+.luvelo-hypothesis-result-body p:last-child {
+    margin-bottom: 0 !important;
+}
+
+.luvelo-hypothesis-result-body strong {
+    font-weight: 750;
+    color: #252b3e;
+}
+
+.luvelo-hypothesis-result-body h2,.luvelo-hypothesis-result-body h3,.luvelo-hypothesis-result-body h4,.luvelo-hypothesis-result-body h5 {
+    margin: 12px 0 6px !important;
+    font-size: 12px !important;
+    font-weight: 750;
+    line-height: 1.4;
+    color: #262235;
+}
+
+.luvelo-hypothesis-result-body ul,.luvelo-hypothesis-result-body ol {
+    margin: 5px 0 12px !important;
+    padding-left: 19px !important;
+    list-style-position: outside;
+}
+
+.luvelo-hypothesis-result-body ul {
+    list-style-type: disc;
+}
+
+.luvelo-hypothesis-result-body ol {
+    list-style-type: decimal;
+}
+
+.luvelo-hypothesis-result-body li {
+    margin: 0 0 6px !important;
+    padding: 0;
+    font-size: inherit;
+    line-height: 1.55;
+}
+
+.luvelo-hypothesis-result-body blockquote {
+    margin: 8px 0;
+    padding: 8px 10px;
+    border-left: 3px solid #d24d57;
+    background: #fff5f6;
+    border-radius: 0 6px 6px 0;
+}
+
+.luvelo-hypothesis-symptoms {
+    padding-left: 0 !important;
+    list-style: none !important;
+}
+
+.luvelo-hypothesis-symptoms li {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 7px 9px !important;
+    margin-bottom: 6px !important;
+    border: 1px solid #e9ebf0;
+    border-radius: 7px;
+    background: #fafbfc;
+}
+
+.luvelo-hypothesis-symptoms li span:first-child {
+    flex: 0 0 auto;
+    color: #d24d57;
+    font-size: 14px;
+}
+
+@media(max-width:400px) {
+    .luvelo-widget .luvelo-hypothesis-option {
+        font-size: 10px !important;
+        padding: 9px 8px !important;
+        gap: 5px !important;
+    }
+    .luvelo-hypothesis-response-container {
+        padding: 10px !important;
+    }
+    .luvelo-hypothesis-result-body {
+        font-size: 10.5px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .luvelo-hypothesis-expand.is-open,.luvelo-hypothesis-response-container,.luvelo-hypothesis-spinner {
+        animation: none !important;
+    }
+    .luvelo-widget .luvelo-hypothesis-option,.luvelo-widget .luvelo-hypothesis-explore {
+        transition: none !important;
+    }
+}
+
+
+/* ==========================================
+   HYPOTHESIS RESULTS - FINAL POLISH
+   ========================================== */
+
+.luvelo-widget .luvelo-hypothesis-explore {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.luvelo-hypothesis-chevron {
+    display: block;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    transition: transform 0.2s ease;
+}
+
+.luvelo-hypothesis-chevron.is-open {
+    transform: rotate(180deg);
+}
+
+/* No decorative separator lines inside the result. */
+.luvelo-hypothesis-response-heading {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.luvelo-hypothesis-result-body hr {
+    display: none;
+}
+
+/* Agent text sometimes starts every list at 1.
+   Suppress automatic numbers for all hypothesis responses. */
+.luvelo-hypothesis-result-body ol {
+    list-style: none !important;
+    padding-left: 0 !important;
+}
+
+.luvelo-hypothesis-result-body ol > li {
+    list-style: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .luvelo-hypothesis-chevron {
+        transition: none;
+    }
+}
+
+/* Keep the diagnosis cards neutral until hovered. */
+.luvelo-diagnosis-ui .luvelo-diagnosis-card,
+.luvelo-diagnosis-ui .luvelo-diagnosis-card.is-primary { border: 1px solid #dfe1e9 !important; }
+.luvelo-diagnosis-ui .luvelo-diagnosis-card:hover { border-color: #ef2639 !important; }
+
+/* Transcript alignment and attachment processing indicator. */
+.luvelo-widget .luvelo-transcript .luvelo-diagnosis-ui {
+    margin: 0;
+    padding: 0 0 12px;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+.luvelo-widget .luvelo-diagnosis-heading {
+    align-items: center;
+}
+.luvelo-widget .luvelo-diagnosis-heading > div:last-child {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+}
+.luvelo-widget .luvelo-diagnosis-heading h3,
+.luvelo-widget .luvelo-diagnosis-heading p {
+    margin: 0 !important;
+}
+.luvelo-widget .luvelo-status.luvelo-status-processing {
+    animation: luvelo-status-blink 1s ease-in-out infinite !important;
+}
+@keyframes luvelo-status-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .22; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .luvelo-widget .luvelo-status.luvelo-status-processing {
+        animation: none !important;
+    }
+}

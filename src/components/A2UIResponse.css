@@ -1,0 +1,44 @@
+
+.luvelo-widget .lv-a2ui-response {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 4px 0;
+    overflow-wrap: break-word;
+}
+
+.luvelo-widget .lv-a2ui-response > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.luvelo-widget .lv-a2ui-fallback {
+    font-size: 13px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.luvelo-widget .lv-a2ui-text {
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+.luvelo-widget .lv-a2ui-text summary {
+    cursor: pointer;
+    color: #a33b45;
+    font-weight: 500;
+}
+
+.luvelo-widget .lv-a2ui-text[open] summary {
+    margin-bottom: 10px;
+}
+
+.luvelo-widget .lv-a2ui-response table {
+    max-width: 100%;
+}
+
+.luvelo-widget .lv-a2ui-response svg {
+    max-width: 100%;
+}

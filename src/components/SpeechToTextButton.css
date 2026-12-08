@@ -1,0 +1,228 @@
+/* =========================================
+   Speech To Text Wrapper
+========================================= */
+
+.luvelo-widget .lv-speech-wrapper {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   Microphone Button
+========================================= */
+
+.luvelo-widget .lv-speech-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #f3f3f5;
+    color: #666666;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+
+.luvelo-widget .lv-speech-button:hover {
+    background: #f8e9eb;
+    color: #d24d57;
+}
+
+
+.luvelo-widget .lv-speech-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+
+/* =========================================
+   Active Recording State
+========================================= */
+
+.luvelo-widget .lv-speech-button.is-recording {
+    background: #d24d57;
+    color: #ffffff;
+
+    animation: lv-recording-pulse 1.5s infinite;
+}
+
+
+/* =========================================
+   Transcribing State
+========================================= */
+
+.luvelo-widget .lv-speech-button.is-transcribing {
+    background: #f8e9eb;
+    color: #d24d57;
+}
+
+
+/* =========================================
+   Transcription Loading Spinner
+========================================= */
+
+.luvelo-widget .lv-speech-spinner {
+    display: inline-block;
+
+    width: 16px;
+    height: 16px;
+
+    border: 2px solid #ebc3c7;
+    border-top-color: #d24d57;
+    border-radius: 50%;
+
+    animation: lv-speech-spin 0.8s linear infinite;
+}
+
+
+/* =========================================
+   Recording Status Message
+========================================= */
+
+.luvelo-widget .lv-speech-status {
+    position: absolute;
+
+    bottom: calc(100% + 10px);
+    right: 0;
+
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 8px 12px;
+
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #d24d57;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+
+    font-size: 11px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   Recording Indicator
+========================================= */
+
+.luvelo-widget .lv-recording-dot {
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #d24d57;
+
+    animation: lv-recording-blink 1s infinite;
+}
+
+
+/* =========================================
+   Error Message
+========================================= */
+
+.luvelo-widget .lv-speech-error {
+    position: absolute;
+
+    bottom: calc(100% + 10px);
+    right: 0;
+
+    z-index: 10;
+
+    width: 220px;
+    padding: 10px 12px;
+
+    border: 1px solid #f0c6ca;
+    border-radius: 8px;
+
+    background: #fff3f4;
+    color: #a52d38;
+
+    font-size: 11px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   Recording Pulse Animation
+========================================= */
+
+@keyframes lv-recording-pulse {
+
+    0% {
+        box-shadow: 0 0 0 0 rgba(210, 77, 87, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 8px rgba(210, 77, 87, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(210, 77, 87, 0);
+    }
+
+}
+
+
+/* =========================================
+   Loading Spinner Animation
+========================================= */
+
+@keyframes lv-speech-spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* =========================================
+   Recording Indicator Animation
+========================================= */
+
+@keyframes lv-recording-blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+
+}

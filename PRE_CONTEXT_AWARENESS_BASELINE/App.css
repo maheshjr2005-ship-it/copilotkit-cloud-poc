@@ -1,0 +1,548 @@
+
+.luvelo-widget {
+    --luvelo-primary: #d24d57;
+    --luvelo-primary-dark: #bf414b;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Floating launcher */
+
+.luvelo-widget .luvelo-launcher {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    width: 62px;
+    height: 62px;
+    border: none;
+    border-radius: 50%;
+    background: var(--luvelo-primary);
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 700;
+    cursor: pointer;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 8px 28px rgba(210, 77, 87, 0.3);
+    transition: transform 0.2s, background 0.2s;
+}
+
+.luvelo-widget .luvelo-launcher:hover {
+    background: var(--luvelo-primary-dark);
+    transform: translateY(-3px);
+}
+
+/* Floating panel */
+
+.luvelo-widget .luvelo-panel {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+
+    width: 430px;
+    height: 560px;
+
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 40px);
+
+    display: flex;
+    flex-direction: column;
+
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+
+    box-shadow: 0 12px 45px rgba(30, 20, 40, 0.15);
+    z-index: 9999;
+
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.luvelo-widget .luvelo-open {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.luvelo-widget .luvelo-closed {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(15px);
+    pointer-events: none;
+}
+
+/* Header */
+
+.luvelo-widget .luvelo-header {
+    height: 68px;
+    min-height: 68px;
+    padding: 12px 18px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: var(--luvelo-primary);
+    color: #ffffff;
+
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.luvelo-widget .luvelo-avatar {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.luvelo-widget .luvelo-brand {
+    flex: 1;
+    min-width: 0;
+}
+
+.luvelo-widget .luvelo-title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.luvelo-widget .luvelo-subtitle {
+    font-size: 11px;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #ffffff;
+}
+
+.luvelo-widget .luvelo-status {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+}
+
+/* Minimize button */
+
+.luvelo-widget .luvelo-collapse {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.luvelo-widget .luvelo-collapse:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Chat content */
+
+.luvelo-widget .luvelo-chat-body {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+    background: #ffffff;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 12px;
+    line-height: 18px;
+}
+
+.luvelo-widget .luvelo-chat-body > div {
+    height: 100%;
+    min-height: 0;
+}
+
+/* CopilotKit theme */
+
+.luvelo-widget [data-copilotkit] {
+    --primary: #d24d57;
+    --primary-foreground: #ffffff;
+    --background: #ffffff;
+    --foreground: #222222;
+    --muted: #f5f5f7;
+    --muted-foreground: #777777;
+    --border: #dedce3;
+    --ring: #d24d57;
+    --radius: 0.8rem;
+
+    height: 100%;
+
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 12px !important;
+    line-height: 18px !important;
+}
+
+/* =========================================
+   COMPACT CHAT TYPOGRAPHY
+========================================= */
+
+.luvelo-widget .luvelo-chat-body p,
+.luvelo-widget .luvelo-chat-body li,
+.luvelo-widget .luvelo-chat-body td,
+.luvelo-widget .luvelo-chat-body th,
+.luvelo-widget .luvelo-chat-body blockquote {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 12px !important;
+    line-height: 18px !important;
+}
+
+/* Paragraph spacing */
+
+.luvelo-widget .luvelo-chat-body p {
+    margin-top: 0 !important;
+    margin-bottom: 6px !important;
+}
+
+.luvelo-widget .luvelo-chat-body p:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* Common text utility classes */
+
+.luvelo-widget .luvelo-chat-body .text-base {
+    font-size: 12px !important;
+    line-height: 18px !important;
+}
+
+.luvelo-widget .luvelo-chat-body .text-sm {
+    font-size: 12px !important;
+    line-height: 18px !important;
+}
+
+.luvelo-widget .luvelo-chat-body .leading-relaxed {
+    line-height: 18px !important;
+}
+
+/* =========================================
+   RESPONSE HEADINGS
+========================================= */
+
+.luvelo-widget .luvelo-chat-body h1,
+.luvelo-widget .luvelo-chat-body h2,
+.luvelo-widget .luvelo-chat-body h3,
+.luvelo-widget .luvelo-chat-body h4,
+.luvelo-widget .luvelo-chat-body h5,
+.luvelo-widget .luvelo-chat-body h6 {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+
+    margin-top: 12px !important;
+    margin-bottom: 6px !important;
+
+    color: #161616 !important;
+}
+
+.luvelo-widget .luvelo-chat-body h1 {
+    font-size: 16px !important;
+}
+
+.luvelo-widget .luvelo-chat-body h2 {
+    font-size: 14px !important;
+}
+
+.luvelo-widget .luvelo-chat-body h3 {
+    font-size: 13px !important;
+}
+
+.luvelo-widget .luvelo-chat-body h4,
+.luvelo-widget .luvelo-chat-body h5,
+.luvelo-widget .luvelo-chat-body h6 {
+    font-size: 12px !important;
+}
+
+/* Bold text */
+
+.luvelo-widget .luvelo-chat-body strong,
+.luvelo-widget .luvelo-chat-body b {
+    font-weight: 700 !important;
+}
+
+/* =========================================
+   LIST STYLING
+========================================= */
+
+.luvelo-widget .luvelo-chat-body ul,
+.luvelo-widget .luvelo-chat-body ol {
+    margin-top: 6px !important;
+    margin-bottom: 8px !important;
+    padding-left: 20px !important;
+}
+
+.luvelo-widget .luvelo-chat-body li {
+    margin-top: 2px !important;
+    margin-bottom: 4px !important;
+}
+
+.luvelo-widget .luvelo-chat-body li p {
+    margin-bottom: 3px !important;
+}
+
+/* =========================================
+   TABLE STYLING
+========================================= */
+
+.luvelo-widget .luvelo-chat-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 12px !important;
+}
+
+.luvelo-widget .luvelo-chat-body th,
+.luvelo-widget .luvelo-chat-body td {
+    border: 1px solid #e2e5eb;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.luvelo-widget .luvelo-chat-body th {
+    background: #f5f5f7;
+    font-weight: 600;
+}
+
+/* =========================================
+   CODE BLOCKS
+========================================= */
+
+.luvelo-widget .luvelo-chat-body code {
+    font-size: 11px !important;
+    line-height: 16px !important;
+}
+
+.luvelo-widget .luvelo-chat-body pre {
+    padding: 10px;
+    border-radius: 8px;
+    background: #f5f5f7;
+    overflow-x: auto;
+}
+
+/* =========================================
+   CHAT INPUT TYPOGRAPHY
+========================================= */
+
+.luvelo-widget .luvelo-chat-body textarea,
+.luvelo-widget .luvelo-chat-body input,
+.luvelo-widget .luvelo-chat-body [contenteditable="true"] {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 12px !important;
+    line-height: 18px !important;
+}
+
+.luvelo-widget .luvelo-chat-body textarea::placeholder,
+.luvelo-widget .luvelo-chat-body input::placeholder {
+    font-size: 12px !important;
+    color: #777777;
+}
+
+/* Welcome screen */
+
+.luvelo-widget .luvelo-welcome {
+    width: 100%;
+    height: 100%;
+    padding: 20px 16px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.luvelo-widget .luvelo-welcome h3 {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.6 !important;
+    color: #161616 !important;
+    margin: 0 !important;
+}
+
+.luvelo-widget .luvelo-welcome-input {
+    width: 100%;
+}
+
+/* Direct attachment button */
+
+.luvelo-widget .lv-attachment-button {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #f5f5f5;
+    color: #555555;
+
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.luvelo-widget .lv-attachment-button:hover {
+    background: #fcebed;
+    color: #d24d57;
+}
+
+.luvelo-widget .lv-attachment-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+.luvelo-widget .luvelo-chat-body * {
+    scrollbar-width: thin;
+    scrollbar-color: #b8b8bf transparent;
+}
+
+.luvelo-widget .luvelo-chat-body *::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+.luvelo-widget .luvelo-chat-body *::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.luvelo-widget .luvelo-chat-body *::-webkit-scrollbar-thumb {
+    background: #b8b8bf;
+    border-radius: 8px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 480px) {
+
+    .luvelo-widget .luvelo-panel {
+        right: 12px;
+        bottom: 12px;
+
+        width: calc(100vw - 24px);
+        height: calc(100dvh - 24px);
+
+        max-width: none;
+        max-height: none;
+    }
+
+    .luvelo-widget .luvelo-launcher {
+        right: 20px;
+        bottom: 20px;
+    }
+}
+
+
+/* Compact user message typography */
+
+.luvelo-widget .luvelo-chat-body [data-copilotkit] {
+    --text-base: 12px;
+    --text-base--line-height: 18px;
+}
+
+.luvelo-widget .luvelo-chat-body [class*="text-base"],
+.luvelo-widget .luvelo-chat-body [class*="text-md"],
+.luvelo-widget .luvelo-chat-body [class*="UserMessage"],
+.luvelo-widget .luvelo-chat-body [class*="user-message"] {
+    font-size: 12px !important;
+    line-height: 18px !important;
+}
+
+/* User message font size */
+
+.luvelo-widget [data-testid="copilot-user-message"] > div.cpk\:prose {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 12px !important;
+    line-height: 18px !important;
+}
+
+/* Chat layout correction */
+
+.luvelo-widget .luvelo-chat-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.luvelo-widget .luvelo-chat-body > div {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+}
+
+.luvelo-widget .luvelo-transcript {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box;
+    padding-bottom: 16px !important;
+}
+
+.luvelo-widget .luvelo-transcript-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+.luvelo-widget .luvelo-transcript-stack > div {
+    flex-shrink: 0 !important;
+    height: auto !important;
+}
+
+.luvelo-widget .luvelo-diagnosis-ui {
+    position: relative;
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+}
+
+.luvelo-widget .luvelo-diagnosis-heading {
+    align-items: center;
+}
+
+.luvelo-widget .luvelo-diagnosis-heading h3 {
+    margin-top: 0 !important;
+    margin-bottom: 4px !important;
+}
+
+.luvelo-widget .luvelo-attachment-progress {
+    margin-bottom: 10px;
+}

@@ -1,0 +1,48 @@
+/* Keep the transcript, navigation and composer in separate layout rows. */
+.luvelo-widget .luvelo-transcript-frame {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+}
+.luvelo-widget .luvelo-transcript-frame > .luvelo-transcript {
+    flex: 1 1 0;
+    min-height: 0;
+    padding-bottom: 8px !important;
+}
+.luvelo-widget .luvelo-transcript-frame .luvelo-followup-ui,
+.luvelo-widget .luvelo-transcript-frame .luvelo-medical-result {
+    margin: 0 !important;
+}
+.luvelo-widget .luvelo-transcript-frame .luvelo-diagnosis-ui {
+    padding-bottom: 0;
+}
+.luvelo-widget .luvelo-native-message-stack > * {
+    margin-block: 0 !important;
+    min-height: 0;
+}
+.luvelo-widget .luvelo-scroll-latest-row {
+    display: flex;
+    flex: 0 0 auto;
+    justify-content: center;
+    padding: 2px 0 6px;
+}
+.luvelo-widget .luvelo-scroll-latest {
+    position: static;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #dedee3;
+    border-radius: 50%;
+    background: #fff;
+    color: #444;
+    padding: 0;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,.10);
+}
+.luvelo-widget .luvelo-scroll-latest:hover { background: #f5f5f7; }
+.luvelo-widget .luvelo-scroll-latest:focus-visible { outline: 2px solid #d24d57; outline-offset: 2px; }

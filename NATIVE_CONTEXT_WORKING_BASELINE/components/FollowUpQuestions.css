@@ -1,0 +1,408 @@
+/* ==========================================
+   LUVELO AI - FOLLOW-UP QUESTIONS
+   ========================================== */
+
+
+/* ==========================================
+   MAIN WRAPPER
+   ========================================== */
+
+.luvelo-widget .luvelo-followup-ui {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    margin: 4px 0 8px;
+    padding: 15px;
+
+    background: #ffffff;
+    border: 1px solid #e1e5ed;
+    border-radius: 16px;
+
+    color: #182039;
+    font-family: inherit;
+
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   HEADER ALIGNMENT
+   ========================================== */
+
+.luvelo-widget .luvelo-followup-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 0 18px !important;
+    padding: 0;
+}
+
+.luvelo-widget .luvelo-followup-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 34px;
+
+    width: 34px;
+    height: 34px;
+
+    margin: 0 !important;
+    padding: 0;
+
+    background: #fff0f2;
+    border-radius: 10px;
+
+    color: #c81935;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Heading and subtitle container */
+
+.luvelo-widget .luvelo-followup-header > div:last-child {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    min-width: 0;
+
+    margin: 0;
+    padding: 2px 0 0;
+
+    gap: 4px;
+}
+
+/* Override global App.css heading styles */
+
+.luvelo-widget .luvelo-chat-body
+.luvelo-followup-header h3 {
+    margin: 0 !important;
+    padding: 0 !important;
+
+    color: #11182f !important;
+
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    line-height: 1.4 !important;
+}
+
+.luvelo-widget .luvelo-chat-body
+.luvelo-followup-header p {
+    margin: 0 !important;
+    padding: 0 !important;
+
+    color: #788398 !important;
+
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+}
+
+
+/* ==========================================
+   QUESTION LIST
+   ========================================== */
+
+.luvelo-widget .luvelo-followup-list {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 14px;
+}
+
+.luvelo-widget .luvelo-followup-question {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding-bottom: 14px;
+
+    border-bottom: 1px solid #edf0f5;
+
+    box-sizing: border-box;
+}
+
+.luvelo-widget .luvelo-followup-question:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+
+/* ==========================================
+   QUESTION LABEL
+   ========================================== */
+
+.luvelo-widget .luvelo-followup-label {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 9px;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    color: #212b44;
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.luvelo-widget .luvelo-followup-label > span:last-child {
+    flex: 1;
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   QUESTION NUMBER
+   ========================================== */
+
+.luvelo-widget .luvelo-followup-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 22px;
+
+    width: 22px;
+    height: 22px;
+
+    background: #fff0f2;
+    border-radius: 7px;
+
+    color: #c81935;
+
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+
+/* ==========================================
+   ANSWER TEXTAREA
+   ========================================== */
+
+.luvelo-widget .luvelo-followup-textarea {
+    display: block;
+
+    width: 100% !important;
+    min-width: 0;
+    min-height: 74px;
+
+    margin: 0 !important;
+    padding: 11px 12px !important;
+
+    background: #fafbfd !important;
+
+    border: 1px solid #dfe4ec !important;
+    border-radius: 10px !important;
+
+    color: #19233b !important;
+
+    font-family: inherit !important;
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+
+    box-shadow: none !important;
+    outline: none !important;
+
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+
+/* Textarea placeholder */
+
+.luvelo-widget .luvelo-followup-textarea::placeholder {
+    color: #98a2b4 !important;
+    opacity: 1;
+}
+
+
+/* Textarea focus */
+
+.luvelo-widget .luvelo-followup-textarea:focus {
+    background: #ffffff !important;
+    border-color: #c81935 !important;
+
+    box-shadow:
+        0 0 0 3px rgba(200, 25, 53, 0.08) !important;
+}
+
+
+/* Submitted textarea */
+
+.luvelo-widget .luvelo-followup-textarea:disabled {
+    background: #f3f5f8 !important;
+    color: #7f899b !important;
+
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   ERROR AND SUCCESS MESSAGES
+   ========================================== */
+
+.luvelo-widget .luvelo-chat-body
+.luvelo-followup-error,
+
+.luvelo-widget .luvelo-chat-body
+.luvelo-followup-success {
+    margin: 12px 0 0 !important;
+    padding: 10px 12px;
+
+    border-radius: 9px;
+
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+}
+
+
+/* Error message */
+
+.luvelo-widget .luvelo-followup-error {
+    background: #fff1f2;
+    color: #b42335 !important;
+}
+
+
+/* Success message */
+
+.luvelo-widget .luvelo-followup-success {
+    background: #ecfdf3;
+    color: #087443 !important;
+}
+
+
+/* ==========================================
+   SUBMIT BUTTON
+   ========================================== */
+
+.luvelo-widget .luvelo-followup-submit {
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 100% !important;
+    min-height: 44px;
+
+    margin: 14px 0 0 !important;
+    padding: 11px 15px !important;
+
+    background: #c81935 !important;
+
+    border: 1px solid #c81935 !important;
+    border-radius: 10px !important;
+
+    color: #ffffff !important;
+
+    font-family: inherit !important;
+    font-size: 12px !important;
+    font-weight: 750 !important;
+    line-height: 1.4 !important;
+
+    text-align: center;
+
+    box-shadow: none !important;
+    box-sizing: border-box;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        opacity 0.2s ease;
+}
+
+
+/* Submit button hover */
+
+.luvelo-widget
+.luvelo-followup-submit:hover:not(:disabled) {
+    background: #aa1029 !important;
+    border-color: #aa1029 !important;
+}
+
+
+/* Disabled submit button */
+
+.luvelo-widget .luvelo-followup-submit:disabled {
+    background: #e8a6b0 !important;
+    border-color: #e8a6b0 !important;
+    color: #ffffff !important;
+
+    cursor: not-allowed;
+    opacity: 0.85;
+}
+
+
+/* Keyboard focus */
+
+.luvelo-widget .luvelo-followup-submit:focus-visible {
+    outline: 3px solid rgba(200, 25, 53, 0.2);
+    outline-offset: 2px;
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 480px) {
+
+    .luvelo-widget .luvelo-followup-ui {
+        padding: 12px;
+        border-radius: 14px;
+    }
+
+    .luvelo-widget .luvelo-followup-header {
+        gap: 9px;
+        margin-bottom: 15px !important;
+    }
+
+    .luvelo-widget .luvelo-chat-body
+    .luvelo-followup-header h3 {
+        font-size: 14px !important;
+    }
+
+    .luvelo-widget .luvelo-followup-question {
+        gap: 8px;
+    }
+
+    .luvelo-widget .luvelo-followup-label {
+        font-size: 11px;
+    }
+
+    .luvelo-widget .luvelo-followup-textarea {
+        min-height: 68px;
+        padding: 10px !important;
+    }
+
+    .luvelo-widget .luvelo-followup-submit {
+        min-height: 42px;
+    }
+}

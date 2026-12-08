@@ -1,0 +1,25 @@
+
+.luvelo-widget .lv-a2ui-response {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    padding: 8px 0;
+}
+
+.luvelo-widget .lv-a2ui-fallback {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.luvelo-widget .lv-a2ui-text {
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+.luvelo-widget .lv-a2ui-text summary {
+    cursor: pointer;
+    color: #a33b45;
+}

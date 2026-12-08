@@ -1,0 +1,53 @@
+.luvelo-widget .lv-quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 14px 8px;
+    background: #ffffff;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.luvelo-widget .lv-quick-action-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border: 1px solid #e3b2b7;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #d24d57;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.luvelo-widget .lv-quick-action-tag:hover:not(:disabled) {
+    background: #fbecee;
+    border-color: #d24d57;
+}
+
+.luvelo-widget .lv-quick-action-tag:active:not(:disabled) {
+    background: #d24d57;
+    border-color: #d24d57;
+    color: #ffffff;
+}
+
+.luvelo-widget .lv-quick-action-tag:focus-visible {
+    outline: 2px solid #d24d57;
+    outline-offset: 2px;
+}
+
+.luvelo-widget .lv-quick-action-tag:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}

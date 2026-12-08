@@ -1,0 +1,268 @@
+/* =========================================
+   Patient Toggle Button - Chat Header
+========================================= */
+
+.luvelo-widget .lv-patient-toggle {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    border: 0;
+    border-radius: 9px;
+
+    background: rgba(255, 255, 255, 0.14);
+    color: white;
+
+    cursor: pointer;
+    margin-left: auto;
+}
+
+.luvelo-widget .lv-patient-toggle[aria-expanded="true"],
+.luvelo-widget .lv-patient-toggle:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+
+/* =========================================
+   Patient Context Status Bar
+========================================= */
+
+.luvelo-widget .lv-patient-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+
+    padding: 9px 16px;
+
+    background: #fafafa;
+    border-bottom: 1px solid #eeeeee;
+
+    font-size: 11px;
+    color: #626873;
+}
+
+.luvelo-widget .lv-patient-status-dot {
+    width: 7px;
+    height: 7px;
+
+    background: #269568;
+    border-radius: 50%;
+
+    flex-shrink: 0;
+}
+
+.luvelo-widget .lv-patient-status button {
+    margin-left: auto;
+
+    border: 0;
+    background: transparent;
+    color: #b64551;
+
+    font: inherit;
+    font-weight: 600;
+
+    cursor: pointer;
+    padding: 3px;
+}
+
+
+/* =========================================
+   Patient Profile Drawer
+========================================= */
+
+.luvelo-widget .lv-patient-drawer {
+    flex: 1 1 0;
+    min-height: 0;
+
+    overflow-y: auto;
+    box-sizing: border-box;
+
+    padding: 18px;
+
+    background: #ffffff;
+    color: #303749;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+
+/* =========================================
+   Patient Drawer Heading
+========================================= */
+
+.luvelo-widget .lv-patient-drawer-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.luvelo-widget .lv-patient-drawer-heading h3 {
+    font-size: 15px;
+    font-weight: 600;
+
+    margin: 0;
+}
+
+.luvelo-widget .lv-patient-drawer-heading button {
+    border: 0;
+    background: transparent;
+
+    color: #777777;
+    font-size: 24px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   Patient Profile Section
+========================================= */
+
+.luvelo-widget .lv-patient-profile {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding-bottom: 17px;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+
+/* Patient Avatar / Initials */
+
+.luvelo-widget .lv-patient-initials {
+    display: grid;
+    place-items: center;
+
+    width: 52px;
+    height: 52px;
+
+    flex-shrink: 0;
+    border-radius: 50%;
+
+    background: #f8e9eb;
+    color: #c94b57;
+
+    font-size: 19px;
+    font-weight: 600;
+}
+
+
+/* Patient Name */
+
+.luvelo-widget .lv-patient-profile h2 {
+    font-size: 17px;
+    line-height: 1.35;
+
+    margin: 0;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Patient Age and Additional Information */
+
+.luvelo-widget .lv-patient-profile p {
+    font-size: 12px;
+    color: #777777;
+
+    margin: 4px 0 0;
+}
+
+
+/* =========================================
+   Patient Information Fields
+========================================= */
+
+.luvelo-widget .lv-patient-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.luvelo-widget .lv-patient-field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* Information Field Icon */
+
+.luvelo-widget .lv-patient-field-icon {
+    display: grid;
+    place-items: center;
+
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+    border-radius: 8px;
+
+    background: #f5f5f6;
+    color: #737782;
+}
+
+
+/* Information Field Content */
+
+.luvelo-widget .lv-patient-field div {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+
+/* Information Field Label */
+
+.luvelo-widget .lv-patient-field div span {
+    font-size: 11px;
+    color: #777777;
+}
+
+
+/* Information Field Value */
+
+.luvelo-widget .lv-patient-field strong {
+    font-size: 13px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   Return to Chat Button
+========================================= */
+
+.luvelo-widget .lv-patient-return {
+    margin-top: auto;
+    flex-shrink: 0;
+
+    border: 1px solid #e5c4c8;
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: #b64551;
+
+    padding: 11px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.luvelo-widget .lv-patient-return:hover {
+    background: #fcf3f4;
+}
