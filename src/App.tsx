@@ -18,7 +18,7 @@ import {
     useAgent,
     useCopilotKit,
 } from "@copilotkit/react-core/v2";
-import A2UIResponse, { readA2UI } from "./components/A2UIResponse";
+import A2UIResponse, { readA2UI, readMalformedA2UIFallback } from "./components/A2UIResponse";
 import ClinicalContext from "./ClinicalContext";
 import { useClinicalContext } from "./useClinicalContext";
 import PatientContextCard from "./components/PatientContextCard";
@@ -371,7 +371,28 @@ function ChatTranscript({ messages, isRunning, attachmentTurns, localReplies, at
         isDiagnosis: parsed.isDiagnosis
 });
 
-        if (parsed.apiName === "medicalquestion" && parsed.cleanContent) {
+        // A2UI is identified by its envelope, not by a single API name.
+        // Keep DXGPT control-flag and attachment handling unchanged.
+        const a2uiEnvelope = !isLocalReply &&
+            !attachmentTurns.has(currentUserId) &&
+            !/(?:Improve Result|Refine Diagnosis|Hypothesis):\s*true\b/i.test(originalDescription) &&
+            readA2UI(message.content);
+
+        if (a2uiEnvelope) {
+            flush();
+            rows.push({ kind: "a2ui", key: message.id, content: message.content });
+        } else if (!isLocalReply && !attachmentTurns.has(currentUserId) &&
+            !/(?:Improve Result|Refine Diagnosis|Hypothesis):\s*true\b/i.test(originalDescription) &&
+            readMalformedA2UIFallback(message.content) !== null) {
+            // Malformed A2UI must not leak raw JSON into the doctor's chat.
+            // Only display the complete, safely decoded fallback string.
+            flush();
+            rows.push({
+                kind: "messages",
+                key: message.id,
+                messages: [{ ...message, content: readMalformedA2UIFallback(message.content)! }],
+            });
+        } else if (parsed.apiName === "medicalquestion" && parsed.cleanContent) {
             flush();
             rows.push({ kind: "medical", key: message.id, content: parsed.cleanContent });
         } else if (parsed.apiName === "followupquestions" && parsed.cleanContent) {
@@ -391,11 +412,6 @@ function ChatTranscript({ messages, isRunning, attachmentTurns, localReplies, at
                 ? attachmentDescriptions.get(message.id) || ""
                 : originalDescription;
             rows.push({ kind: "diagnosis", key: message.id, content, originalDescription: description });
-        } else if (!isLocalReply && !attachmentTurns.has(currentUserId) &&
-            !/(?:Improve Result|Refine Diagnosis|Hypothesis):\s*true\b/i.test(originalDescription) &&
-            readA2UI(message.content)) {
-            flush();
-            rows.push({ kind: "a2ui", key: message.id, content: message.content });
         } else {
             pending.push({ ...message, content: parsed.cleanContent });
         }

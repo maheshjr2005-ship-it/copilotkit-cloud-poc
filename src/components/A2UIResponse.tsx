@@ -24,20 +24,6 @@ import { clinicalDefinitions } from "../a2ui/definitions";
 
 import "./A2UIResponse.css";
 
-/* =========================================
-   SUPPORTED APIS
-========================================= */
-
-const APIS = new Set([
-    "GetPatientDetailsAPI",
-    "GetPatientHIVDetailsAPI",
-    "GetPatientMedicalHistoryAPI",
-    "GetPatientRegimenDetailsAPI",
-    "GetPatientSurgeryDetailsAPI",
-    "GetPatientVisitsAPI",
-    "GenerateA2UI",
-]);
-
 type Obj = Record<string, unknown>;
 
 const obj = (value: unknown): Obj =>
@@ -122,13 +108,13 @@ export function readA2UI(content: unknown): Obj | null {
             try {
                 const parsed = obj(JSON.parse(jsonText));
 
-                const isSupportedAPI =
+                // Detect an A2UI envelope by its contract, not by API names.
+                // The strict validator below still checks operations and nodes.
+                const hasAPIName =
                     typeof parsed.api_name === "string" &&
-                    APIS.has(parsed.api_name);
-
+                    parsed.api_name.trim().length > 0;
                 const hasFallback =
                     typeof parsed.text_fallback === "string";
-
                 const hasOperations =
                     Object.prototype.hasOwnProperty.call(
                         parsed,
@@ -136,7 +122,7 @@ export function readA2UI(content: unknown): Obj | null {
                     );
 
                 if (
-                    isSupportedAPI &&
+                    hasAPIName &&
                     hasFallback &&
                     hasOperations
                 ) {
@@ -153,6 +139,57 @@ export function readA2UI(content: unknown): Obj | null {
     }
 
     return candidates[0];
+}
+
+/* =========================================
+   SAFE FALLBACK FOR MALFORMED A2UI JSON
+   Extract only a complete JSON-encoded text_fallback string.
+   Never reconstruct clinical information from broken operations.
+========================================= */
+
+export function readMalformedA2UIFallback(content: unknown): string | null {
+    if (typeof content !== "string" || !content.trim() || content.length > 200000) {
+        return null;
+    }
+
+    // Valid envelopes are handled by the normal A2UI renderer.
+    if (readA2UI(content)) return null;
+
+    // Require the recognizable A2UI envelope, not arbitrary JSON or DXGPT.
+    if (!/"api_name"\s*:/.test(content) ||
+        !/"a2ui_operations"\s*:/.test(content) ||
+        !/"text_fallback"\s*:/.test(content)) {
+        return null;
+    }
+
+    const key = /"text_fallback"\s*:/g;
+    const match = key.exec(content);
+    if (!match) return "Unable to display this response safely. Please try again.";
+
+    let i = match.index + match[0].length;
+    while (i < content.length && /\s/.test(content[i])) i++;
+    if (content[i] !== '"') return "Unable to display this response safely. Please try again.";
+
+    const start = i;
+    i++;
+    let escaped = false;
+    for (; i < content.length; i++) {
+        const char = content[i];
+        if (escaped) {
+            escaped = false;
+        } else if (char === "\\") {
+            escaped = true;
+        } else if (char === '"') {
+            try {
+                const value: unknown = JSON.parse(content.slice(start, i + 1));
+                if (typeof value !== "string" || !value.trim()) return "Unable to display this response safely. Please try again.";
+                return value.replace(/\n?API Name:[^\n]*\s*$/i, "").trim();
+            } catch {
+                return "Unable to display this response safely. Please try again.";
+            }
+        }
+    }
+    return "Unable to display this response safely. Please try again.";
 }
 
 /* =========================================
