@@ -32,6 +32,9 @@ type TimelineProps =
 type LineChartProps =
     z.infer<typeof clinicalDefinitions.LineChart.props>;
 
+type ClinicalListProps =
+    z.infer<typeof clinicalDefinitions.ClinicalList.props>;
+
 
 // ---------------------------------------------
 // 1. HEADING
@@ -492,7 +495,7 @@ export function LineChart({
                 <polyline
                     points={polyline}
                     fill="none"
-                    stroke="#b83e4c"
+                    stroke="#BE1230"
                     strokeWidth="2.5"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -506,7 +509,7 @@ export function LineChart({
                             cx={point.x}
                             cy={point.y}
                             r="3.5"
-                            fill="#b83e4c"
+                            fill="#BE1230"
                         >
 
                             <title>
@@ -565,5 +568,44 @@ export function LineChart({
 
         </div>
 
+    );
+}
+
+
+// ---------------------------------------------
+// 9. CLINICAL LIST
+// ---------------------------------------------
+
+export function ClinicalList({
+    title,
+    items
+}: ClinicalListProps) {
+    return (
+        <section className="lv-gen-clinical-list" aria-label={title || "Clinical records"}>
+            {title && (
+                <div className="lv-gen-section-title">{title}</div>
+            )}
+
+            {items.length === 0 ? (
+                <div className="lv-gen-empty">No records available.</div>
+            ) : (
+                <div className="lv-gen-clinical-list-items">
+                    {items.map((item, index) => (
+                        <div className="lv-gen-clinical-list-item" key={index}>
+                            <span className="lv-gen-clinical-list-marker" aria-hidden="true" />
+                            <div className="lv-gen-clinical-list-content">
+                                <div className="lv-gen-clinical-list-label">{item.label}</div>
+                                {item.value && (
+                                    <div className="lv-gen-clinical-list-value">{item.value}</div>
+                                )}
+                                {item.description && (
+                                    <div className="lv-gen-clinical-list-description">{item.description}</div>
+                                )}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            )}
+        </section>
     );
 }

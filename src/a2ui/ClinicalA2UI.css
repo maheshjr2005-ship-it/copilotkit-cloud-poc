@@ -1,72 +1,93 @@
-/* Luvelo clinical catalog — scoped to the embedded widget. */
+/* Luvelo Clinical UI v2 — visual-only upgrade.
+   Replace src/a2ui/ClinicalA2UI.css with this content.
+   Existing React renderers and A2UI schemas remain unchanged. */
 .luvelo-widget .lv-a2ui-response {
-    --lv-clinical-accent: #b83e4c;
-    --lv-clinical-ink: #233044;
-    --lv-clinical-muted: #536477;
-    --lv-clinical-border: #e1e7ed;
-    --lv-clinical-soft: #f6f8fa;
+  --lv-clinical-accent: #BE1230;
+  --lv-clinical-accent-hover: #9F1239;
+  --lv-clinical-ink: #1F2937;
+  --lv-clinical-muted: #64748B;
+  --lv-clinical-border: #E2E8F0;
+  --lv-clinical-soft: #F8FAFC;
+  --lv-clinical-rose: #FFF1F2;
+  color: var(--lv-clinical-ink);
 }
 .luvelo-widget :is(.lv-gen-heading,.lv-gen-key-value,.lv-gen-info-row,.lv-gen-metric,.lv-gen-table-container,.lv-gen-timeline-container,.lv-gen-chart-container) {
-    box-sizing: border-box;
-    min-width: 0;
-    max-width: 100%;
-    width: 100%;
-    color: var(--lv-clinical-ink, #233044);
-    font-family: inherit;
-    overflow-wrap: anywhere;
-    line-height: 1.5;
+  box-sizing: border-box; min-width: 0; max-width: 100%; width: 100%;
+  color: var(--lv-clinical-ink,#1F2937); font-family: inherit;
+  overflow-wrap: anywhere; line-height: 1.5;
 }
-.luvelo-widget .lv-gen-heading {
-    padding: 6px 0 10px;
-    border-bottom: 1px solid #e1e7ed;
-    margin-bottom: 5px;
-}
-.luvelo-widget .lv-gen-heading-title { font-size: 16px; font-weight: 700; letter-spacing: -.25px; }
-.luvelo-widget .lv-gen-heading-subtitle { font-size: 12px; color: #536477; margin-top: 3px; }
-.luvelo-widget .lv-gen-key-value {
-    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-    gap: 4px 12px; padding: 9px 2px; border-bottom: 1px solid #edf0f3;
-}
-.luvelo-widget .lv-gen-label { flex: 1 1 105px; min-width: 0; color: #536477; font-size: 12px; }
-.luvelo-widget .lv-gen-value { flex: 1 1 105px; min-width: 0; font-size: 13px; font-weight: 600; text-align: right; white-space: pre-wrap; }
-.luvelo-widget .lv-gen-badge {
-    display: inline-flex; align-items: center; gap: 7px; width: fit-content; max-width: 100%;
-    box-sizing: border-box; border: 1px solid #d6dee6; border-radius: 20px;
-    padding: 5px 10px; background: #f3f5f7; color: #425267; font-size: 12px;
-    font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; white-space: normal;
-}
+.luvelo-widget .lv-gen-heading { padding: 7px 0 13px; border-bottom: 1px solid var(--lv-clinical-border,#E2E8F0); margin-bottom: 8px; }
+.luvelo-widget .lv-gen-heading-title { font-size: 17px; font-weight: 750; line-height: 1.35; letter-spacing: -.35px; color: var(--lv-clinical-ink,#1F2937); }
+.luvelo-widget .lv-gen-heading-subtitle { font-size: 12px; color: var(--lv-clinical-muted,#64748B); margin-top: 4px; }
+.luvelo-widget .lv-gen-key-value { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 12px; padding: 11px 2px; border-bottom: 1px solid #EDF2F7; }
+.luvelo-widget .lv-gen-label { flex: 1 1 105px; min-width: 0; color: var(--lv-clinical-muted,#64748B); font-size: 12px; font-weight: 500; }
+.luvelo-widget .lv-gen-value { flex: 1 1 105px; min-width: 0; font-size: 13px; font-weight: 650; text-align: right; white-space: pre-wrap; color: #263244; }
+.luvelo-widget .lv-gen-badge { display: inline-flex; align-items: center; gap: 7px; width: fit-content; max-width: 100%; box-sizing: border-box; border: 1px solid #D6DEE6; border-radius: 999px; padding: 5px 11px; background: #F3F5F7; color: #425267; font-size: 12px; font-weight: 650; line-height: 1.4; overflow-wrap: anywhere; white-space: normal; }
 .luvelo-widget .lv-gen-badge-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: currentColor; }
-/* Positive and negative are clinical findings, not good/bad outcomes. */
-.luvelo-widget :is(.lv-gen-badge-positive,.lv-gen-badge-negative) { background: #eef4fb; border-color: #cbdcef; color: #315a85; }
-.luvelo-widget .lv-gen-badge-warning { background: #fff5e5; border-color: #efd7a8; color: #80510b; }
-.luvelo-widget .lv-gen-badge-neutral { background: #f1f4f7; color: #43556a; }
-.luvelo-widget .lv-gen-badge-unknown { background: #f5f6f7; border-color: #dfe3e8; color: #596675; }
-.luvelo-widget .lv-gen-info-row { background: #f8fafc; border: 1px solid #e1e7ed; border-radius: 10px; padding: 11px 12px; margin: 4px 0; }
-.luvelo-widget .lv-gen-info-title { color: #536477; font-size: 12px; font-weight: 600; }
-.luvelo-widget .lv-gen-info-value { margin-top: 3px; font-size: 14px; font-weight: 600; white-space: pre-wrap; }
-.luvelo-widget .lv-gen-info-description { margin-top: 5px; font-size: 12px; color: #536477; white-space: pre-wrap; }
-.luvelo-widget .lv-gen-metric { padding: 14px; border: 1px solid #edd3d7; border-radius: 12px; background: #fdf5f6; margin: 4px 0; }
-.luvelo-widget .lv-gen-metric-label { color: #69464d; font-size: 12px; font-weight: 600; }
-.luvelo-widget .lv-gen-metric-value { color: #a93443; margin-top: 5px; font-size: 29px; line-height: 1.2; font-weight: 700; letter-spacing: -.6px; font-variant-numeric: tabular-nums; }
+/* Clinical positive/negative means a finding, not good/bad health. */
+.luvelo-widget :is(.lv-gen-badge-positive,.lv-gen-badge-negative) { background: #EFF6FF; border-color: #BFDBFE; color: #1D4E89; }
+.luvelo-widget .lv-gen-badge-warning { background: #FFFBEB; border-color: #FDE68A; color: #92400E; }
+.luvelo-widget .lv-gen-badge-neutral { background: #F1F5F9; border-color: #E2E8F0; color: #475569; }
+.luvelo-widget .lv-gen-badge-unknown { background: #F8FAFC; border-color: #E2E8F0; color: #64748B; }
+.luvelo-widget .lv-gen-info-row { background: #FAFBFD; border: 1px solid var(--lv-clinical-border,#E2E8F0); border-radius: 12px; padding: 13px 14px; margin: 5px 0; }
+.luvelo-widget .lv-gen-info-title { color: var(--lv-clinical-muted,#64748B); font-size: 12px; font-weight: 600; }
+.luvelo-widget .lv-gen-info-value { margin-top: 4px; font-size: 14px; font-weight: 650; white-space: pre-wrap; color: #263244; }
+.luvelo-widget .lv-gen-info-description { margin-top: 6px; font-size: 12px; color: var(--lv-clinical-muted,#64748B); white-space: pre-wrap; }
+.luvelo-widget .lv-gen-metric { padding: 15px 16px; border: 1px solid #FECDD3; border-radius: 13px; background: linear-gradient(135deg,#FFF1F2 0%,#FFFFFF 100%); margin: 5px 0; }
+.luvelo-widget .lv-gen-metric-label { color: #7F3346; font-size: 12px; font-weight: 650; }
+.luvelo-widget .lv-gen-metric-value { color: var(--lv-clinical-accent,#BE1230); margin-top: 6px; font-size: 29px; line-height: 1.2; font-weight: 750; letter-spacing: -.6px; font-variant-numeric: tabular-nums; }
 .luvelo-widget .lv-gen-metric-unit { font-size: 13px; font-weight: 500; letter-spacing: 0; margin-left: 6px; }
-.luvelo-widget :is(.lv-gen-table-container,.lv-gen-timeline-container,.lv-gen-chart-container) { border: 1px solid #e1e7ed; border-radius: 12px; padding: 12px; background: #fff; margin: 4px 0; }
-.luvelo-widget .lv-gen-section-title { font-size: 14px; font-weight: 700; margin: 0 0 10px; color: #233044; }
-.luvelo-widget .lv-gen-table-scroll { overflow-x: auto; max-width: 100%; min-width: 0; border: 1px solid #e1e7ed; border-radius: 8px; }
-.luvelo-widget .lv-gen-table-scroll:focus-visible { outline: 2px solid #b83e4c; outline-offset: 2px; }
-.luvelo-widget .lv-gen-table { border-collapse: collapse; width: max-content; min-width: 100%; max-width: none !important; table-layout: auto; font-size: 12px; color: #233044; }
-.luvelo-widget .lv-gen-table :is(th,td) { padding: 10px 12px; min-width: 100px; max-width: 240px; text-align: left; vertical-align: top; border-bottom: 1px solid #e1e7ed; white-space: normal; overflow-wrap: break-word; word-break: normal; }
-.luvelo-widget .lv-gen-table th { background: #edf2f6; color: #425267; font-weight: 700; }
-.luvelo-widget .lv-gen-table tbody tr:nth-child(even) { background: #f8fafc; }
+.luvelo-widget :is(.lv-gen-table-container,.lv-gen-timeline-container,.lv-gen-chart-container) { border: 1px solid var(--lv-clinical-border,#E2E8F0); border-radius: 13px; padding: 14px; background: #FFFFFF; margin: 6px 0; box-shadow: 0 2px 8px rgba(15,23,42,.035); }
+.luvelo-widget .lv-gen-section-title { font-size: 14px; font-weight: 750; margin: 0 0 12px; color: #1F2937; letter-spacing: -.15px; }
+.luvelo-widget .lv-gen-table-scroll { overflow-x: auto; max-width: 100%; min-width: 0; border: 1px solid #E2E8F0; border-radius: 9px; }
+.luvelo-widget .lv-gen-table-scroll:focus-visible { outline: 2px solid var(--lv-clinical-accent,#BE1230); outline-offset: 2px; }
+.luvelo-widget .lv-gen-table { border-collapse: collapse; width: max-content; min-width: 100%; max-width: none !important; table-layout: auto; font-size: 12px; color: #263244; }
+.luvelo-widget .lv-gen-table :is(th,td) { padding: 11px 12px; min-width: 100px; max-width: 240px; text-align: left; vertical-align: top; border-bottom: 1px solid #E8EDF3; white-space: normal; overflow-wrap: break-word; word-break: normal; }
+.luvelo-widget .lv-gen-table th { background: #F1F5F9; color: #475569; font-weight: 700; }
+.luvelo-widget .lv-gen-table tbody tr:nth-child(even) { background: #FAFBFD; }
 .luvelo-widget .lv-gen-table tbody tr:last-child td { border-bottom: 0; }
-.luvelo-widget .lv-gen-timeline { position: relative; display: grid; gap: 12px; padding-left: 20px; }
-.luvelo-widget .lv-gen-timeline-item { position: relative; min-width: 0; border: 1px solid #e1e7ed; border-radius: 9px; background: #f8fafc; padding: 11px 12px; }
-.luvelo-widget .lv-gen-timeline-item:not(:last-child)::before { content: ""; position: absolute; top: 16px; bottom: -30px; left: -16px; width: 2px; background: #e8c9ce; }
-.luvelo-widget .lv-gen-timeline-dot { position: absolute; top: 14px; left: -20px; width: 10px; height: 10px; box-sizing: border-box; background: #fff; border: 2px solid #b83e4c; border-radius: 50%; }
-.luvelo-widget .lv-gen-timeline-date { color: #a93443; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.luvelo-widget .lv-gen-timeline-title { font-size: 13px; font-weight: 600; margin-top: 4px; }
-.luvelo-widget .lv-gen-timeline-description { font-size: 12px; color: #536477; margin-top: 5px; white-space: pre-wrap; }
-.luvelo-widget .lv-gen-chart-unit { font-size: 11px; color: #536477; margin-top: -5px; margin-bottom: 6px; }
+.luvelo-widget .lv-gen-timeline { position: relative; display: grid; gap: 13px; padding-left: 22px; }
+.luvelo-widget .lv-gen-timeline-item { position: relative; min-width: 0; border: 1px solid #E8EDF3; border-radius: 10px; background: #FAFBFD; padding: 12px 13px; }
+.luvelo-widget .lv-gen-timeline-item:not(:last-child)::before { content: ""; position: absolute; top: 17px; bottom: -32px; left: -18px; width: 2px; background: #F1C4CE; }
+.luvelo-widget .lv-gen-timeline-dot { position: absolute; top: 15px; left: -22px; width: 10px; height: 10px; box-sizing: border-box; background: #FFFFFF; border: 2px solid var(--lv-clinical-accent,#BE1230); border-radius: 50%; }
+.luvelo-widget .lv-gen-timeline-date { color: var(--lv-clinical-accent,#BE1230); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.luvelo-widget .lv-gen-timeline-title { font-size: 13px; font-weight: 650; margin-top: 4px; }
+.luvelo-widget .lv-gen-timeline-description { font-size: 12px; color: var(--lv-clinical-muted,#64748B); margin-top: 6px; white-space: pre-wrap; }
+.luvelo-widget .lv-gen-chart-unit { font-size: 11px; color: var(--lv-clinical-muted,#64748B); margin-top: -5px; margin-bottom: 7px; }
 .luvelo-widget .lv-gen-chart { display: block; width: 100%; height: auto; overflow: visible; }
-.luvelo-widget .lv-gen-chart-data { border-top: 1px solid #e1e7ed; padding-top: 9px; margin-top: 7px; font-size: 12px; }
-.luvelo-widget .lv-gen-chart-data summary { cursor: pointer; color: #a93443; font-weight: 600; }
-.luvelo-widget .lv-gen-empty { padding: 12px; color: #536477; font-size: 12px; text-align: center; }
+.luvelo-widget .lv-gen-chart-data { border-top: 1px solid #E2E8F0; padding-top: 10px; margin-top: 9px; font-size: 12px; }
+.luvelo-widget .lv-gen-chart-data summary { cursor: pointer; color: var(--lv-clinical-accent,#BE1230); font-weight: 650; }
+.luvelo-widget .lv-gen-chart-data summary:focus-visible { outline: 2px solid var(--lv-clinical-accent,#BE1230); outline-offset: 3px; border-radius: 3px; }
+.luvelo-widget .lv-gen-empty { padding: 14px; color: var(--lv-clinical-muted,#64748B); font-size: 12px; text-align: center; }
+@media (max-width: 420px) {
+  .luvelo-widget :is(.lv-gen-table-container,.lv-gen-timeline-container,.lv-gen-chart-container) { padding: 11px; }
+  .luvelo-widget .lv-gen-key-value { align-items: flex-start; }
+  .luvelo-widget .lv-gen-value { text-align: left; }
+}
+
+
+/* ClinicalList — professional clinical-record list */
+.luvelo-widget .lv-gen-clinical-list {
+  box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0;
+  padding: 14px; margin: 4px 0; border: 1px solid var(--lv-clinical-border,#E2E8F0);
+  border-radius: 12px; background: #FFFFFF; color: var(--lv-clinical-ink,#1F2937);
+  font-family: inherit;
+}
+.luvelo-widget .lv-gen-clinical-list-items { display: grid; gap: 8px; }
+.luvelo-widget .lv-gen-clinical-list-item {
+  box-sizing: border-box; display: flex; align-items: flex-start; gap: 11px;
+  min-width: 0; padding: 12px; background: #F8FAFC;
+  border: 1px solid #EDF0F3; border-radius: 9px;
+}
+.luvelo-widget .lv-gen-clinical-list-marker {
+  display: block; width: 8px; height: 8px; flex: 0 0 8px; margin-top: 6px;
+  background: #BE1230; border-radius: 50%;
+}
+.luvelo-widget .lv-gen-clinical-list-content { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.luvelo-widget .lv-gen-clinical-list-label { font-size: 13px; font-weight: 650; line-height: 1.45; }
+.luvelo-widget .lv-gen-clinical-list-value {
+  margin-top: 4px; font-size: 12px; font-weight: 600; color: #BE1230; white-space: pre-wrap;
+}
+.luvelo-widget .lv-gen-clinical-list-description {
+  margin-top: 4px; font-size: 12px; line-height: 1.5; color: #64748B; white-space: pre-wrap;
+}

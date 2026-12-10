@@ -147,6 +147,13 @@ export function readA2UI(content: unknown): Obj | null {
    Never reconstruct clinical information from broken operations.
 ========================================= */
 
+/** Detect A2UI-like envelopes even when the JSON is broken. */
+export function isA2UILikeResponse(content: unknown): boolean {
+    if (typeof content !== "string") return false;
+    return /["'](?:a2ui_operations|text_fallback)["']\s*:/.test(content) &&
+        /["'](?:api_name|a2ui_operations|text_fallback)["']\s*:/.test(content);
+}
+
 export function readMalformedA2UIFallback(content: unknown): string | null {
     if (typeof content !== "string" || !content.trim() || content.length > 200000) {
         return null;
@@ -156,10 +163,9 @@ export function readMalformedA2UIFallback(content: unknown): string | null {
     if (readA2UI(content)) return null;
 
     // Require the recognizable A2UI envelope, not arbitrary JSON or DXGPT.
-    if (!/"api_name"\s*:/.test(content) ||
-        !/"a2ui_operations"\s*:/.test(content) ||
-        !/"text_fallback"\s*:/.test(content)) {
-        return null;
+    if (!isA2UILikeResponse(content)) return null;
+    if (!/"text_fallback"\s*:/.test(content)) {
+        return "Unable to display this response safely. Please try again.";
     }
 
     const key = /"text_fallback"\s*:/g;
@@ -764,14 +770,12 @@ export default function A2UIResponse({
     ===================================== */
 
     const fallbackText =
-        typeof data?.text_fallback === "string"
+        typeof data?.text_fallback === "string" && data.text_fallback.trim()
             ? data.text_fallback
-                  .replace(
-                      /\n?API Name:[^\n]*\s*$/i,
-                      ""
-                  )
+                  .replace(/\n?API Name:[^\n]*\s*$/i, "")
                   .trim()
-            : "Unable to display the structured response.";
+            : readMalformedA2UIFallback(content) ||
+              "Unable to display this response safely. Please try again.";
 
     const fallback = (
         <div className="lv-a2ui-fallback">

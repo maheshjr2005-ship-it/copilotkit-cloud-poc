@@ -18,7 +18,7 @@ import {
     useAgent,
     useCopilotKit,
 } from "@copilotkit/react-core/v2";
-import A2UIResponse, { readA2UI, readMalformedA2UIFallback } from "./components/A2UIResponse";
+import A2UIResponse, { readA2UI, readMalformedA2UIFallback, isA2UILikeResponse } from "./components/A2UIResponse";
 import ClinicalContext from "./ClinicalContext";
 import { useClinicalContext } from "./useClinicalContext";
 import PatientContextCard from "./components/PatientContextCard";
@@ -383,14 +383,14 @@ function ChatTranscript({ messages, isRunning, attachmentTurns, localReplies, at
             rows.push({ kind: "a2ui", key: message.id, content: message.content });
         } else if (!isLocalReply && !attachmentTurns.has(currentUserId) &&
             !/(?:Improve Result|Refine Diagnosis|Hypothesis):\s*true\b/i.test(originalDescription) &&
-            readMalformedA2UIFallback(message.content) !== null) {
+            isA2UILikeResponse(message.content)) {
             // Malformed A2UI must not leak raw JSON into the doctor's chat.
             // Only display the complete, safely decoded fallback string.
             flush();
             rows.push({
                 kind: "messages",
                 key: message.id,
-                messages: [{ ...message, content: readMalformedA2UIFallback(message.content)! }],
+                messages: [{ ...message, content: (readMalformedA2UIFallback(message.content) || "Unable to display this response safely. Please try again.") }],
             });
         } else if (parsed.apiName === "medicalquestion" && parsed.cleanContent) {
             flush();
@@ -1045,9 +1045,66 @@ export default function App({ patientHealthId = "" }: AppProps) {
                 const isClinicalRequest = Array.isArray(message.content)
                     || content.startsWith("[ATTACHMENT_JSON]")
                     || /(?:Improve Result|Refine Diagnosis|Hypothesis):\s*true\b/i.test(content);
-                const context = screenPatientHealthId && !isClinicalRequest
+                // Supply the existing patient identifier as before. For ordinary
+                // requests, also supply the current patient's loaded Medical History.
+                // Do not alter attachment, diagnosis refinement, or hypothesis turns.
+                let context = screenPatientHealthId && !isClinicalRequest
                     ? "[SCREEN_PATIENT_CONTEXT]" + JSON.stringify({ PatientHealthId: screenPatientHealthId }) + "[/SCREEN_PATIENT_CONTEXT]\n\n"
                     : "";
+
+                if (screenPatientHealthId && !isClinicalRequest) {
+                    type ClinicalWindow = Window & {
+                        LuveloClinicalContext?: {
+                            application?: string;
+                            screen?: string;
+                            data?: Record<string, unknown>;
+                        };
+                    };
+                    const clinicalContext = (window as ClinicalWindow).LuveloClinicalContext;
+                    const datasets = clinicalContext?.data;
+                    const patientDetails = datasets?.patientDetails;
+                    const medicalHistoryRecords = datasets?.medicalHistory;
+                    const patientRecord = Array.isArray(patientDetails)
+                        ? asObject(asObject(patientDetails[0]).LocalPatient)
+                        : {};
+                    const historyRecord = Array.isArray(medicalHistoryRecords)
+                        ? asObject(asObject(medicalHistoryRecords[0]).LocalMedicalHistory)
+                        : {};
+                    const normalizedHealthId = String(patientRecord.HealthID ?? "").trim().toUpperCase();
+                    const selectedHealthId = screenPatientHealthId.trim().toUpperCase();
+                    const patientId = patientRecord.Id;
+                    const historyPatientId = historyRecord.PatientId;
+                    const samePatient = clinicalContext?.application === "OPD"
+                        && normalizedHealthId !== ""
+                        && normalizedHealthId === selectedHealthId
+                        && typeof patientId === "number"
+                        && typeof historyPatientId === "number"
+                        && patientId === historyPatientId;
+
+                    if (samePatient && Object.keys(historyRecord).length > 0) {
+                        const conditionFields = [
+                            "Diabetes", "Hypertension", "TB", "HeartDisease",
+                            "HeartAttack", "Cancer", "ChronicKidney", "Asthma",
+                            "Stroke", "Seizures", "EyeHeadInjury", "Obesity",
+                            "OtherRespiratory"
+                        ];
+                        const conditions: Record<string, string> = {};
+                        for (const field of conditionFields) {
+                            const value = historyRecord[field];
+                            conditions[field] = value === 1 ? "Yes" : value === 2 ? "No" : "Unknown";
+                        }
+                        context += "[AVAILABLE_CLINICAL_CONTEXT]" + JSON.stringify({
+                            source: "OutSystemsAggregate",
+                            patientHealthId: screenPatientHealthId,
+                            availableDatasets: {
+                                medicalHistory: {
+                                    status: "loaded",
+                                    conditions
+                                }
+                            }
+                        }) + "[/AVAILABLE_CLINICAL_CONTEXT]\n\n";
+                    }
+                }
                 const provider = session.current.uuid
                     ? "[PROVIDER_UUID]" + session.current.uuid
                     : "";
