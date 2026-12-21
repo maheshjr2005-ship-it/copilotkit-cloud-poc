@@ -5,6 +5,7 @@ import {
     useRef,
     useEffect,
     useCallback,
+    Profiler,
     type ComponentProps,
     type MutableRefObject,
 } from "react";
@@ -33,6 +34,11 @@ import "./AttachmentProgress.css";
 import "./ChatPolish.css";
 import "./components/PatientHeader.css";
 import { luveloCatalog } from "./a2ui/catalog";
+import {
+    startFrontendTimer,
+    stopFrontendTimer,
+    cancelFrontendTimer,
+} from "./PerformanceLogger";
 const AGENT_ID = "patient-care-agent";
 const NEGOTIATE_URL = "https://dev.luvelo.org/DxGpt_IS/rest/WebSocket/NegotiateWebSocket";
 type ChatInputProps = ComponentProps<typeof CopilotChatInput>;
@@ -244,6 +250,23 @@ function FollowUpAnswersBubble({ content }: { content: string }) {
             </button>
         </div>
     );
+}
+
+// Measure initial rendering work for static clinical response components only.
+// Do not log message content or clinical data.
+function logUIRender(
+    id: string,
+    phase: string,
+    actualDuration: number
+): void {
+    if (phase !== "mount") return;
+
+    console.log("[Luvelo Performance]", {
+        stage: "Static UI Rendering",
+        component: id,
+        durationMs: Number(actualDuration.toFixed(2)),
+        timestamp: new Date().toISOString(),
+    });
 }
 
 function ChatTranscript({ messages, isRunning, attachmentTurns, localReplies, attachmentDescriptions, submitClinical, requestHypothesis, hiddenRequests }: {
@@ -460,15 +483,21 @@ function ChatTranscript({ messages, isRunning, attachmentTurns, localReplies, at
                 {rows.map(row => (
                     <div key={row.key} style={{ display: "flow-root", flex: "0 0 auto", width: "100%", minWidth: 0, position: "relative" }}>
                         {row.kind === "diagnosis" ? (
-                            <DiagnosisResults content={row.content} originalDescription={row.originalDescription} onSubmitClinical={submitClinical} onHypothesisRequest={requestHypothesis} />
+                            <Profiler id="DiagnosisResults" onRender={logUIRender}>
+                                <DiagnosisResults content={row.content} originalDescription={row.originalDescription} onSubmitClinical={submitClinical} onHypothesisRequest={requestHypothesis} />
+                            </Profiler>
                         ) : row.kind === "a2ui" ? (
                             <A2UIResponse content={row.content} />
                         ) : row.kind === "medical" ? (
-                            <MedicalQuestionResults content={row.content} />
+                            <Profiler id="MedicalQuestionResults" onRender={logUIRender}>
+                                <MedicalQuestionResults content={row.content} />
+                            </Profiler>
                         ) : row.kind === "answers" ? (
                             <FollowUpAnswersBubble content={row.content} />
                         ) : row.kind === "followup" ? (
-                            <FollowUpQuestions content={row.content} originalDescription={row.originalDescription} onSubmitClinical={submitClinical} />
+                            <Profiler id="FollowUpQuestions" onRender={logUIRender}>
+                                <FollowUpQuestions content={row.content} originalDescription={row.originalDescription} onSubmitClinical={submitClinical} />
+                            </Profiler>
                         ) : (
                             <CopilotChatMessageView messages={row.messages} isRunning={false}>
                                 {({ messageElements }) => (
@@ -847,9 +876,13 @@ function LuveloChat({ session }: {
         const handleSubmit: NonNullable<ChatInputProps["onSubmitMessage"]> = async (...args) => {
             if (processingRef.current || submittingRef.current)
                 return;
+            const hasAttachment = attachmentCountRef.current > 0;
+            // Performance phase 1: measure manual text request preparation only.
+            if (!hasAttachment) {
+                startFrontendTimer();
+            }
             submittingRef.current = true;
             session.current.uuid = crypto.randomUUID();
-            const hasAttachment = attachmentCountRef.current > 0;
             awaitingAttachmentUser.current = null;
             console.info("[DxGPT] ProviderUUID:", session.current.uuid);
             console.info("[DxGPT] Attachment count:", attachmentCountRef.current);
@@ -874,6 +907,10 @@ function LuveloChat({ session }: {
                 addAssistantMessage(hasAttachment ? "Unable to establish the attachment analysis connection." : "Unable to send your message.");
             }
             finally {
+                // Clear any unfinished preparation timer if submission ends early.
+                if (!hasAttachment) {
+                    cancelFrontendTimer();
+                }
                 submittingRef.current = false;
             }
         };
@@ -1036,7 +1073,7 @@ export default function App({ patientHealthId = "" }: AppProps) {
                 break;
             }
         }
-        return messages.map((message, index) => {
+        const normalizedMessages = messages.map((message, index) => {
             if (message.role !== "user")
                 return message;
             const content = Array.isArray(message.content) ? "[ATTACHMENT_JSON]" + JSON.stringify(message.content) : message.content ?? "";
@@ -1112,6 +1149,12 @@ export default function App({ patientHealthId = "" }: AppProps) {
             }
             return { ...message, content };
         });
+
+        // All messages and context are prepared; HTTP dispatch happens later.
+        if (lastUserIndex !== -1) {
+            stopFrontendTimer();
+        }
+        return normalizedMessages;
     };
     return (
         <CopilotKitProvider

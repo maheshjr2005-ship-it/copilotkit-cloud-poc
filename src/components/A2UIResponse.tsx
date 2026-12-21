@@ -2,6 +2,7 @@
 import {
     Component,
     useEffect,
+    useLayoutEffect,
     useMemo,
     useRef,
     useState,
@@ -649,6 +650,66 @@ function validate(data: Obj) {
 }
 
 /* =========================================
+   DECLARATIVE UI PERFORMANCE TIMING
+   Local to each response; no patient data in logs.
+========================================= */
+
+type A2UITiming = {
+    startedAt: number;
+    parsingMs: number;
+    validationMs: number;
+    validationFinishedAt: number;
+    operationsProcessingMs: number | null;
+    operationsProcessed: boolean;
+    reported: boolean;
+};
+
+type A2UITimingStatus = "success" | "fallback" | "not_observed";
+
+function reportA2UITiming(
+    timing: A2UITiming,
+    status: A2UITimingStatus,
+    reason?: string
+): void {
+    if (timing.reported) return;
+    const endedAt = performance.now();
+    timing.reported = true;
+    const round = (ms: number) => Number(ms.toFixed(2));
+
+    console.log("[Luvelo Performance]", {
+        stage: "Declarative UI Rendering",
+        component: "A2UIResponse",
+        status,
+        ...(reason ? { reason } : {}),
+        parsingMs: round(timing.parsingMs),
+        validationMs: round(timing.validationMs),
+        operationsProcessingMs: timing.operationsProcessingMs === null
+            ? null
+            : round(timing.operationsProcessingMs),
+        processingAndRenderingMs: round(endedAt - timing.validationFinishedAt),
+        durationMs: round(endedAt - timing.startedAt),
+        timestamp: new Date().toISOString(),
+    });
+}
+
+// Record a fallback only after it has committed to the DOM.
+function TimedA2UIFallback({
+    text,
+    timing,
+    reason,
+}: {
+    text: string;
+    timing: A2UITiming;
+    reason: string;
+}) {
+    useLayoutEffect(() => {
+        reportA2UITiming(timing, "fallback", reason);
+    }, [timing, reason]);
+
+    return <div className="lv-a2ui-fallback">{text}</div>;
+}
+
+/* =========================================
    ERROR BOUNDARY
 ========================================= */
 
@@ -688,10 +749,12 @@ function Surface({
     operations,
     surfaceId,
     fallback,
+    timing,
 }: {
     operations: unknown[];
     surfaceId: string;
     fallback: ReactNode;
+    timing: A2UITiming;
 }) {
     const { processMessages } = useA2UIActions();
 
@@ -708,20 +771,24 @@ function Surface({
 
         processed.current = true;
 
+        const processingStart = performance.now();
         try {
             processMessages(
                 operations as Parameters<
                     typeof processMessages
                 >[0]
             );
+            timing.operationsProcessingMs = performance.now() - processingStart;
+            timing.operationsProcessed = true;
         } catch {
+            timing.operationsProcessingMs = performance.now() - processingStart;
             setFailed(true);
 
             console.warn(
                 "[Luvelo A2UI] Unable to process surface."
             );
         }
-    }, [operations, processMessages]);
+    }, [operations, processMessages, timing]);
 
     if (error || failed) {
         return <>{fallback}</>;
@@ -741,29 +808,93 @@ export default function A2UIResponse({
 }: {
     content: string;
 }) {
-    const data = useMemo(
-        () => readA2UI(content),
-        [content]
-    );
+    const { data, schema, timing } = useMemo(() => {
+        const startedAt = performance.now();
+        const data = readA2UI(content);
+        const parsingFinishedAt = performance.now();
 
-    const schema = useMemo(() => {
-        if (!data) {
-            return null;
+        let schema: ReturnType<typeof validate> | null = null;
+        if (data) {
+            try {
+                schema = validate(data);
+            } catch (error) {
+                console.warn(
+                    "[Luvelo A2UI] Validation failed:",
+                    error instanceof Error
+                        ? error.message
+                        : "Unknown validation error"
+                );
+            }
+        }
+        const validationFinishedAt = performance.now();
+        const timing: A2UITiming = {
+            startedAt,
+            parsingMs: parsingFinishedAt - startedAt,
+            validationMs: data ? validationFinishedAt - parsingFinishedAt : 0,
+            validationFinishedAt,
+            operationsProcessingMs: null,
+            operationsProcessed: false,
+            reported: false,
+        };
+        return { data, schema, timing };
+    }, [content]);
+
+    const responseRef = useRef<HTMLDivElement>(null);
+
+    // A2UIRenderer initially may render nothing. Observe the existing wrapper
+    // instead of timing its first mount, which could be an empty surface.
+    // No extra DOM wrapper or changes to the component catalog are required.
+    useLayoutEffect(() => {
+        const element = responseRef.current;
+        if (!schema || !element || timing.reported) return;
+
+        let timeoutId: number | undefined;
+        const observer = new MutationObserver(checkRendered);
+
+        function cleanup() {
+            observer.disconnect();
+            if (timeoutId !== undefined) window.clearTimeout(timeoutId);
         }
 
-        try {
-            return validate(data);
-        } catch (error) {
-            console.warn(
-                "[Luvelo A2UI] Validation failed:",
-                error instanceof Error
-                    ? error.message
-                    : "Unknown validation error"
-            );
+        function checkRendered() {
+            if (timing.reported) {
+                cleanup();
+                return;
+            }
+            if (!timing.operationsProcessed || !element?.isConnected) return;
+            if (element.querySelector(".lv-a2ui-fallback, [aria-busy='true']")) return;
 
-            return null;
+            // First nonempty renderer DOM: text or a graphical element.
+            // This is a DOM-observed milestone, not a browser paint measurement.
+            const hasContent = Boolean(element.textContent?.trim()) ||
+                Boolean(element.querySelector("svg, canvas, img, hr"));
+            if (!hasContent) return;
+
+            reportA2UITiming(timing, "success");
+            cleanup();
         }
-    }, [data]);
+
+        observer.observe(element, {
+            childList: true,
+            subtree: true,
+            characterData: true,
+            attributes: true,
+            attributeFilter: ["aria-busy"],
+        });
+        checkRendered();
+
+        // Diagnostic only: never force a UI change on timeout.
+        if (!timing.reported) {
+            timeoutId = window.setTimeout(() => {
+                checkRendered();
+                if (!timing.reported) {
+                    reportA2UITiming(timing, "not_observed", "no_nonempty_surface_observed");
+                }
+                cleanup();
+            }, 10000);
+        }
+        return cleanup;
+    }, [schema, timing]);
 
     /* =====================================
        SAFE TEXT FALLBACK
@@ -778,9 +909,11 @@ export default function A2UIResponse({
               "Unable to display this response safely. Please try again.";
 
     const fallback = (
-        <div className="lv-a2ui-fallback">
-            {fallbackText}
-        </div>
+        <TimedA2UIFallback
+            text={fallbackText}
+            timing={timing}
+            reason={!data ? "parse_failed" : !schema ? "validation_failed" : "renderer_fallback"}
+        />
     );
 
     if (!schema) {
@@ -792,7 +925,7 @@ export default function A2UIResponse({
     ===================================== */
 
     return (
-        <div className="lv-a2ui-response">
+        <div className="lv-a2ui-response" ref={responseRef}>
             <RenderBoundary
                 key={content}
                 fallback={fallback}
@@ -802,6 +935,7 @@ export default function A2UIResponse({
                         operations={schema.operations}
                         surfaceId={schema.surfaceId}
                         fallback={fallback}
+                        timing={timing}
                     />
                 </A2UIProvider>
             </RenderBoundary>
