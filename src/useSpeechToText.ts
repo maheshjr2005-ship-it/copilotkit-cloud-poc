@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const TRANSCRIPTION_URL =
-    "https://dev.luvelo.org/CloneOfOutpatient_0112/rest/SpeechToTextAPI/Transcribe";
+    "https://dev.luvelo.org/CloneOfOutpatient_2112/rest/SpeechToTextAPI/Transcribe";
 
 type RecordingStatus =
     | "idle"
